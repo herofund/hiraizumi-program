@@ -217,11 +217,15 @@ footer{padding:40px max(5vw,18px);font-size:14px}
 <section class="band" id="contact"><div class="wrap">
 <h2>Contact us</h2><div class="gold"></div>
 <p class="lead soft">Request the program guide, join an online info session, or ask us anything. We reply within 2 business days.</p>
+<div class="card" style="padding:16px 20px;margin:0 0 20px"><b>Online info sessions (45 minutes, in English, on Google Meet)</b>
+<ul style="margin:8px 0 0;padding-left:20px"><li>Wed 16 December, 12:00 Japan time (03:00 UTC)</li><li>Wed 16 December, 18:00 Japan time (09:00 UTC)</li><li>Tue 22 December, 12:00 Japan time (03:00 UTC)</li><li>Tue 22 December, 18:00 Japan time (09:00 UTC)</li></ul>
+<p class="soft" style="font-size:14px;margin:8px 0 0">Choose "Join an online info session" below and pick a date. We will email you the meeting link.</p></div>
 <form class="form" id="cf" novalidate>
 <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;font-size:15px;margin-bottom:8px">I would like to</legend>
 <div class="chips"><label><input type="radio" name="request" value="Program guide" checked> Get the program guide</label><label><input type="radio" name="request" value="Online info session"> Join an online info session</label><label><input type="radio" name="request" value="Question"> Ask a question</label></div></fieldset>
 <div class="two"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
 <div class="two"><label>I am a<select name="role"><option>Student</option><option>Faculty or university staff</option><option>Young professional</option><option>Other</option></select></label><label>Country<input name="country" autocomplete="country-name"></label></div>
+<label>Info session date (if joining)<select name="session"><option>Not joining a session</option><option>Wed 16 Dec, 12:00 Japan time (03:00 UTC)</option><option>Wed 16 Dec, 18:00 Japan time (09:00 UTC)</option><option>Tue 22 Dec, 12:00 Japan time (03:00 UTC)</option><option>Tue 22 Dec, 18:00 Japan time (09:00 UTC)</option></select></label>
 <label>Program of interest<select name="program"><option>Not sure yet</option><option>2-week program</option><option>1-month program</option><option>University group</option></select></label>
 <label>Message (optional)<textarea name="message" rows="4"></textarea></label>
 <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
@@ -250,6 +254,7 @@ const faqs=[["Do I need to speak Japanese?","No. Beginners are welcome. Classes 
 document.getElementById('faqs').innerHTML=faqs.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
 const cf=document.getElementById('cf'),cm=document.getElementById('cfmsg');
+cf.session.addEventListener('change',()=>{if(cf.session.selectedIndex>0)cf.querySelector('input[value="Online info session"]').checked=true});
 cf.addEventListener('submit',async e=>{e.preventDefault();
  const d=Object.fromEntries(new FormData(cf));
  if(!d.name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){cm.hidden=false;cm.textContent='Please enter your name and a valid email address.';return}
