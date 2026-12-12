@@ -265,7 +265,7 @@ cf.addEventListener('submit',async e=>{e.preventDefault();
  if(d.botcheck)return;
  const btn=cf.querySelector('button');btn.disabled=true;btn.textContent='Sending...';
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'20e1e6bd-63c5-4b8d-aa2c-d71b5e83eb5c',subject:'Hiraizumi Program inquiry: '+d.request,from_name:'Hiraizumi Learning Program website',...d})});
-  const j=await r.json();if(!j.success)throw 0;cf.reset();cm.hidden=false;cm.textContent='Thank you. We received your message and will reply within 2 business days.'}
+  const j=await r.json();if(!j.success)throw 0;cf.reset();location.href='thanks.html';return}
  catch(_){cm.hidden=false;cm.textContent='Sorry, the message could not be sent. Please email us at info@herofund.app.'}
  btn.disabled=false;btn.textContent='Send'});
 }</script>
